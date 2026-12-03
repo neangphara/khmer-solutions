@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khmer Word Break</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header>
+    <h1>Khmer Word Break</h1>
+    <p class="km">បំបែកពាក្យខ្មែរ</p>
+  </header>
+
+  <main>
+    <p class="hint">Adds an invisible <b>zero-width space</b> (U+200B) between Khmer words so Word can wrap lines and justify text correctly. Works on the <b>selection</b>, or the <b>whole document</b> when nothing is selected.</p>
+
+    <button id="btn-add" class="primary">Add word breaks</button>
+    <button id="btn-remove">Remove word breaks</button>
+
+    <label class="switch">
+      <input type="checkbox" id="auto" />
+      <span>Auto mode — process each paragraph when I leave it</span>
+    </label>
+
+    <p id="status" role="status"></p>
+
+    <p class="hint"><a href="#" id="toggle-marks">How do I see the breaks?</a></p>
+  </main>
+
+  <script src="khmer.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>

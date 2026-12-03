@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, "Khmer OS System", "Noto Sans Khmer", sans-serif;
+  font-size: 14px;
+  color: #1f2933;
+  background: #fff;
+}
+header { background: #0e7490; color: #fff; padding: 16px; }
+h1 { margin: 0; font-size: 18px; font-weight: 600; }
+.km { margin: 4px 0 0; opacity: 0.9; }
+main { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hint { color: #52606d; font-size: 12px; margin: 0; line-height: 1.5; }
+button {
+  padding: 9px 12px; font-size: 14px; border-radius: 4px; cursor: pointer;
+  border: 1px solid #9aa5b1; background: #fff; color: #1f2933;
+}
+button.primary { background: #0e7490; border-color: #0e7490; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+.switch { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+#status { min-height: 1.4em; font-size: 13px; margin: 0; }
+#status.ok { color: #0b6e4f; }
+#status.err { color: #b42318; }
