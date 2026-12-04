@@ -9,12 +9,13 @@ wraps lines and justifies text correctly. It works on the selection, or on the w
 
 | Piece | File |
 |---|---|
-| Word segmentation: `Intl.Segmenter("km", {granularity: "word"})`, which uses the ICU Khmer dictionary built into the WebView, so no word list ships with the add-in | `src/khmer.js` |
+| Khmer word list (17k entries; add missing words here) | `src/dictionary.js` |
+| Word segmentation: splits Khmer text into character clusters, then picks the split into dictionary words that leaves the least unknown text with the fewest words | `src/khmer.js` |
 | Word integration: splits each paragraph into character ranges, then calls `insertText(ZWSP, "End")` after each word-ending character, so formatting is kept | `src/taskpane.js` |
 | Ribbon button + task pane registration | `manifest.xml` |
 
-Rules: a ZWSP is inserted only **between two Khmer words**, never next to spaces,
-`។ ៕` or Latin text. Existing ZWSPs are removed first, so running it twice is safe.
+Rules: a ZWSP is inserted only **between two Khmer words found in the dictionary**, never next to spaces,
+`។ ៕`, Latin text, or Khmer text the dictionary does not know (names, missing words stay unbroken). Existing ZWSPs are removed first, so running it twice is safe.
 
 **Auto mode** (needs WordApi 1.6 / Microsoft 365) marks paragraphs as you edit
 them and processes each one when the cursor moves to another paragraph, so a word you are still typing is never split.
@@ -57,6 +58,6 @@ For a company or school with Microsoft 365: an admin can upload `dist/manifest.x
 
 ## Limitations
 
-- Needs a WebView with `Intl.Segmenter`: Microsoft 365 / Word 2021+ on Windows, Word for Mac, or Word on the web. Word 2016/2019 (IE/EdgeHTML engine) is not supported.
+- Word breaking is only as good as `src/dictionary.js`: a word missing from it may be split into smaller words it does contain (for example `កម្ពុជា` → `កម្ពុ|ជា`). Add the word to the list and push.
 - Paragraphs where Word's characters don't match the paragraph's plain text (fields, content controls, inline images) are skipped and counted in the status message.
-- Dictionary segmentation can misjudge rare words and names. Fix those by hand: put the cursor there and type or delete a ZWSP (Windows: type `200B` then `Alt+X`).
+- Fix individual mistakes by hand: put the cursor there and type or delete a ZWSP (Windows: type `200B` then `Alt+X`).
